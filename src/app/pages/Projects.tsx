@@ -40,8 +40,6 @@ export function Projects() {
           description:
             "A maze puzzle game focused on navigation, level progression, and engaging problem-solving gameplay.",
           image: genMazeImage,
-          video:
-            "https://drive.google.com/file/d/1iUrdxVfdZj4IYYsiTmxklq5TbceyrzRe/view?usp=sharing",
           technologies: ["Unity", "C#", "Game Mechanics", "Android"],
           github:
             "https://github.com/Ingoyee003/Maze-Game-MyMaze.git",
