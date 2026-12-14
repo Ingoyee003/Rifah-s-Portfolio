@@ -21,6 +21,8 @@ import slotGameImage from "./asset/Slot.jpg";
 import carRacingImage from "./asset/Car.png";
 import catChaseImage from "./asset/CatChase.png";
 import seenAt407Image from "./asset/Seen.jpg";
+import earthPulseImage from "./asset/EarthPulse.jpg";
+import oneMoreChapterImage from "./asset/OneMoreChapter.png";
 
 export function Projects() {
   const projectCategories: any[] = [
@@ -34,7 +36,7 @@ export function Projects() {
           name: "GenMaze",
           category: "Puzzle Game",
           engine: "Unity",
-          status: "Preparing for Play Store",
+          status: "Published on Play Store",
           description:
             "A maze puzzle game focused on navigation, level progression, and engaging problem-solving gameplay.",
           image: genMazeImage,
@@ -43,6 +45,25 @@ export function Projects() {
           technologies: ["Unity", "C#", "Game Mechanics", "Android"],
           github:
             "https://github.com/Ingoyee003/Maze-Game-MyMaze.git",
+          playStore:
+            "https://play.google.com/store/apps/details?id=com.genmaze.game",
+        },
+        {
+          name: "One More Chapter",
+          category: "Adventure Game",
+          engine: "Unity",
+          status: "Playable on itch.io",
+          description:
+            "An interactive adventure game crafted as a memorable birthday wish for your favorite person, playable directly in the browser.",
+          image: oneMoreChapterImage,
+          technologies: [
+            "Unity",
+            "WebGL",
+            "Adventure",
+            "Interactive Story",
+          ],
+          playableUrl:
+            "https://ingoyee-003.itch.io/one-more-chapter",
         },
         {
           name: "Slot Game",
@@ -133,6 +154,19 @@ export function Projects() {
       icon: Smartphone,
       color: "from-green-600 to-teal-600",
       projects: [
+        {
+          title: "Earth Pulse",
+          description:
+            "Autonomous Earth System Trend Discovery Platform for Android built with Kotlin and Jetpack Compose. Pairs authentic NASA POWER satellite climate time series (1981–2024) with non-parametric statistical trend analysis.",
+          image: earthPulseImage,
+          tags: [
+            "Android",
+            "Kotlin",
+            "Jetpack Compose",
+            "NASA POWER",
+          ],
+          github: "https://github.com/Ingoyee003/Earth-Pulse.git",
+        },
         {
           title: "Xetter - Social Media App",
           description:
@@ -598,7 +632,7 @@ export function Projects() {
                       </div>
 
                       {/* Links */}
-                      <div className="flex gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
+                      <div className="flex flex-wrap gap-3 pt-4 border-t border-gray-200 dark:border-gray-700">
                         {!project.hideLinks &&
                           !project.hideGithub &&
                           project.github && (
@@ -629,6 +663,30 @@ export function Projects() {
                               View Demo
                             </button>
                           )}
+
+                        {!project.hideLinks && project.playStore && (
+                          <a
+                            href={project.playStore}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-purple-400 transition-colors"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                            Play Store
+                          </a>
+                        )}
+
+                        {!project.hideLinks && project.playableUrl && (
+                          <a
+                            href={project.playableUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-purple-400 transition-colors"
+                          >
+                            <ExternalLink className="w-4 h-4" />
+                            Play Game
+                          </a>
+                        )}
 
                         {!project.hideLinks &&
                           !(project.videoUrl || project.video) &&
