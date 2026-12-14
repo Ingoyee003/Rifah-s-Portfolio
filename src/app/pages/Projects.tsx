@@ -9,6 +9,7 @@ import {
   TestTube,
   X,
   Play,
+  Construction,
 } from "lucide-react";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { useState } from "react";
@@ -114,11 +115,11 @@ export function Projects() {
           name: "Seen at 4:07 AM",
           category: "3D Narrative Game",
           engine: "Unity",
-          status: "In Development",
+          status: "Under Construction",
           description:
             "An atmospheric 3D narrative game exploring emotional storytelling, suspense, immersive environments, and meaningful player experiences.",
           image: seenAt407Image,
-          video: "/videos/seen-at-407.mp4",
+          underConstruction: true,
           technologies: [
             "Unity",
             "C#",
@@ -684,6 +685,13 @@ export function Projects() {
                             <ExternalLink className="w-4 h-4" />
                             Play Game
                           </a>
+                        )}
+
+                        {project.underConstruction && (
+                          <span className="flex items-center gap-1 sm:gap-2 text-xs sm:text-sm text-amber-600 dark:text-amber-400 font-medium">
+                            <Construction className="w-4 h-4" />
+                            Under Construction
+                          </span>
                         )}
 
                         {!project.hideLinks &&
